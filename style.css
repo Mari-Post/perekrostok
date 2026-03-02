@@ -228,7 +228,8 @@ nav {
 /* Hero Section - Ultimate Modern Style */
 .hero {
   position: relative;
-  padding: 6rem 0 8rem;
+  padding: 4.2rem 0 5.6rem;
+  /* Reduced by 30% from 6rem / 8rem */
   background: var(--bg-home);
   overflow: hidden;
   display: flex;
@@ -286,8 +287,8 @@ nav {
   max-width: 1400px;
   /* Wider card */
   margin: 0 auto;
-  padding: 3.5rem 2rem;
-  /* Reduced padding for height */
+  padding: 2.5rem 2rem;
+  /* Reduced height from 3.5rem */
   background: rgba(255, 255, 255, 0.4);
   backdrop-filter: blur(32px) saturate(180%);
   -webkit-backdrop-filter: blur(32px) saturate(180%);
