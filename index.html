@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Доброе Сердце | Некоммерческая Организация</title>
+    <meta name="description"
+        content="Мы помогаем тем, кто в этом нуждается. Присоединяйтесь к нашим событиям и меняйте мир вместе с нами.">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="/" class="logo">
+                    <img src="/assets/images/logo.png" alt="PerekröstOk logo">
+                    <span>PerekröstOk club</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="/">Главная</a></li>
+                    <li><a href="/pages/events.html">События</a></li>
+                    <li><a href="/pages/about.html">О нас</a></li>
+                    <li><a href="/pages/contact.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <!-- Декоративные отблески -->
+            <!-- Живые амбиентные отблески -->
+            <div class="hero-ambient-1"></div>
+            <div class="hero-ambient-2"></div>
+
+            <div class="container">
+                <div class="hero-glass-card">
+                    <h1><span>PerekröstOk</span> club</h1>
+
+                    <p class="hero-motto">
+                        Где творчество встречает поддержку, а идея превращается в реальность. Мы создаем пространство
+                        для ваших талантов в самом сердце Финляндии.
+                    </p>
+
+                    <div class="hero-btns">
+                        <a href="/pages/events.html" class="btn-primary">
+                            События
+                            <i data-lucide="calendar"></i>
+                        </a>
+                        <a href="/pages/about.html" class="btn-secondary">
+                            Наша история
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="announcements">
+            <div class="container">
+                <div class="announcement-card">
+                    <div class="announcement-icon">
+                        <i data-lucide="megaphone"></i>
+                    </div>
+                    <div class="announcement-content">
+                        <h4>Объявление: Весенний Арт-фестиваль</h4>
+                        <p>Прием заявок на участие в ежегодном фестивале открыт до конца марта. Не упустите шанс
+                            проявить себя!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="latest-events">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2>Ближайшие события</h2>
+                        <p class="text-muted">Присоединяйтесь к нашим последним инициативам</p>
+                    </div>
+                    <a href="/pages/events.html" class="view-all">Все события →</a>
+                </div>
+                <div id="latest-events-grid" class="events-grid">
+                    <!-- Загружается динамически -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">&copy; 2024 Perekröstok club</div>
+                <div class="footer-contact">
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/perekrostok.club" target="_blank" title="Instagram">
+                            <i data-lucide="instagram"></i>
+                        </a>
+                        <a href="https://youtube.com/@perekrostok_club" target="_blank" title="YouTube">
+                            <i data-lucide="youtube"></i>
+                        </a>
+                        <a href="https://www.facebook.com/groups/2324348744596456" target="_blank" title="Facebook">
+                            <i data-lucide="facebook"></i>
+                        </a>
+                    </div>
+                    <a href="mailto:perekrostok.club@gmail.com" class="email-link">perekrostok.club@gmail.com</a>
+                </div>
+            </div>
+            <div class="copyright">
+                Helsinki, Finland • Handcrafted with Heart
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script type="module" src="/main.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

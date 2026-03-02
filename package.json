@@ -1,0 +1,15 @@
+{
+  "name": "non-profit-website",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run update-events && vite",
+    "build": "npm run update-events && vite build",
+    "preview": "vite preview",
+    "update-events": "node scripts/update-events.js"
+  },
+  "devDependencies": {
+    "vite": "^7.3.1"
+  }
+}

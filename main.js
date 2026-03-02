@@ -1,0 +1,112 @@
+async function loadEventsManifest() {
+    try {
+        const response = await fetch('/data/events-manifest.json');
+        const manifest = await response.json();
+        return manifest;
+    } catch (error) {
+        console.error('Ошибка при загрузке манифеста событий:', error);
+        return [];
+    }
+}
+
+async function loadEventById(id) {
+    try {
+        const response = await fetch(`/data/events/${id}.json`);
+        const event = await response.json();
+        return event;
+    } catch (error) {
+        console.error(`Ошибка при загрузке события ${id}:`, error);
+        return null;
+    }
+}
+
+function createEventCard(event, horizontal = false) {
+    return `
+        <article class="event-card ${horizontal ? 'horizontal' : ''}">
+            <img src="${event.image}" alt="${event.title}" class="event-image">
+            <div class="event-details">
+                <span class="event-date">${new Date(event.date).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+                <h3 class="event-title">${event.title}</h3>
+                <p class="event-brief">${event.brief}</p>
+                <a href="/pages/event-detail.html?id=${event.id}" class="event-link">
+                    Подробнее 
+                    <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i>
+                </a>
+            </div>
+        </article>
+    `;
+}
+
+async function initHome() {
+    const grid = document.getElementById('latest-events-grid');
+    if (!grid) return;
+
+    const manifest = await loadEventsManifest();
+    const latestIds = manifest.slice(0, 3);
+
+    const events = await Promise.all(latestIds.map(loadEventById));
+    grid.innerHTML = events.filter(e => e !== null).map(e => createEventCard(e, false)).join('');
+}
+
+async function initEventsPage() {
+    const grid = document.getElementById('all-events-grid');
+    if (!grid) return;
+
+    const manifest = await loadEventsManifest();
+    const events = await Promise.all(manifest.map(loadEventById));
+    grid.innerHTML = events.filter(e => e !== null).map(e => createEventCard(e, true)).join('');
+}
+
+async function initEventDetail() {
+    const container = document.getElementById('event-detail-container');
+    if (!container) return;
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const eventId = urlParams.get('id');
+
+    if (!eventId) {
+        container.innerHTML = '<h2>Событие не найдено</h2>';
+        return;
+    }
+
+    const event = await loadEventById(eventId);
+
+    if (!event) {
+        container.innerHTML = '<h2>Событие не найдено</h2>';
+        return;
+    }
+
+    // Обновляем заголовок страницы
+    document.title = `${event.title} | PerekröstOk club`;
+
+    container.innerHTML = `
+        <header class="event-detail-header">
+            <span class="event-date">${new Date(event.date).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+            <h1>${event.title}</h1>
+        </header>
+        <article class="event-full">
+            <div class="event-full-image-container">
+                <img src="${event.image}" alt="${event.title}" class="event-full-image">
+            </div>
+            <div class="event-full-content">
+                <div class="event-full-info">
+                    <div class="event-full-description">
+                        ${event.description}
+                    </div>
+                </div>
+            </div>
+        </article>
+    `;
+}
+
+// Запуск инициализации в зависимости от текущей страницы
+document.addEventListener('DOMContentLoaded', () => {
+    initHome();
+    initEventsPage();
+    initEventDetail();
+
+    // Инициализация иконок Lucide
+    if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+    }
+});
