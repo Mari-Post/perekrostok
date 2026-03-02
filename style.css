@@ -80,14 +80,14 @@ main {
 }
 
 section {
-  padding: 8rem 0;
+  padding: 4rem 0;
 }
 
 .section-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  margin-bottom: 4rem;
+  margin-bottom: 2rem;
 }
 
 .section-header h2 {
@@ -228,7 +228,7 @@ nav {
 /* Hero Section - Ultimate Modern Style */
 .hero {
   position: relative;
-  padding: 10rem 0 12rem;
+  padding: 6rem 0 8rem;
   background: var(--bg-home);
   overflow: hidden;
   display: flex;
@@ -283,9 +283,11 @@ nav {
 .hero-glass-card {
   position: relative;
   z-index: 10;
-  max-width: 960px;
+  max-width: 1400px;
+  /* Wider card */
   margin: 0 auto;
-  padding: 5rem 4rem;
+  padding: 3.5rem 2rem;
+  /* Reduced padding for height */
   background: rgba(255, 255, 255, 0.4);
   backdrop-filter: blur(32px) saturate(180%);
   -webkit-backdrop-filter: blur(32px) saturate(180%);
@@ -302,11 +304,13 @@ nav {
 }
 
 .hero h1 {
-  font-size: 5.5rem;
+  font-size: 4.5rem;
+  /* Reduced size */
   font-weight: 900;
   letter-spacing: -0.05em;
-  line-height: 0.95;
-  margin-bottom: 2.5rem;
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  /* Reduced margin */
   color: #020617;
 }
 
@@ -319,11 +323,14 @@ nav {
 }
 
 .hero-motto {
-  font-size: 1.35rem;
+  font-size: 1.2rem;
+  /* Slightly smaller */
   color: #475569;
-  line-height: 1.7;
-  max-width: 720px;
-  margin: 0 auto 4rem;
+  line-height: 1.6;
+  max-width: 900px;
+  /* Wider text */
+  margin: 0 auto 2.5rem;
+  /* Reduced margin */
   font-weight: 500;
 }
 
@@ -536,27 +543,78 @@ nav {
 
 /* Announcements Section */
 .announcements {
-  padding: 4rem 0;
-  background: rgba(245, 158, 11, 0.03);
-  border-top: 1px solid rgba(245, 158, 11, 0.1);
-  border-bottom: 1px solid rgba(245, 158, 11, 0.1);
+  padding: 3rem 0;
+  /* Reduced padding */
+  background: rgba(245, 158, 11, 0.05);
+  /* Slightly stronger bg */
+  border-top: 1px solid rgba(245, 158, 11, 0.15);
+  border-bottom: 1px solid rgba(245, 158, 11, 0.15);
 }
 
 .announcement-card {
   background: white;
-  padding: 1.5rem 2rem;
-  border-radius: 20px;
+  border-radius: 24px;
+  display: flex;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.05);
+  /* Stronger shadow */
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  /* Accent border */
+  transition: var(--transition);
+  overflow: hidden;
+}
+
+.announcement-card.has-image {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.announcement-image {
+  width: 35%;
+  object-fit: cover;
+  background-color: #f1f5f9;
+}
+
+.announcement-card.has-image .announcement-content {
+  padding: 3rem;
+  flex: 1;
+}
+
+.announcement-label {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  box-shadow: var(--shadow-sm);
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  gap: 0.5rem;
+  color: var(--primary-color);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+}
+
+.announcement-label i {
+  width: 16px;
+  height: 16px;
+}
+
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 700;
+  margin-top: 1.5rem;
   transition: var(--transition);
 }
 
+.btn-text:hover {
+  gap: 0.75rem;
+  opacity: 0.9;
+}
+
 .announcement-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-5px);
+  box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.08);
   border-color: var(--primary-color);
 }
 
@@ -572,14 +630,19 @@ nav {
 }
 
 .announcement-content h4 {
-  font-size: 1.25rem;
-  margin-bottom: 0.25rem;
+  font-size: 1.75rem;
+  /* Larger title */
+  margin-bottom: 0.5rem;
   color: #020617;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
 }
 
 .announcement-content p {
+  font-size: 1.25rem;
+  /* Larger text */
   color: var(--text-muted);
-  font-size: 1rem;
+  line-height: 1.6;
 }
 
 /* Specific Page Class Overrides */
@@ -780,6 +843,19 @@ footer {
 
   .nav-links {
     display: none;
+  }
+
+  .announcement-card.has-image {
+    flex-direction: column;
+  }
+
+  .announcement-image {
+    width: 100%;
+    height: 250px;
+  }
+
+  .announcement-card.has-image .announcement-content {
+    padding: 2rem;
   }
 }
 

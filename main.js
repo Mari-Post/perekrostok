@@ -9,6 +9,17 @@ async function loadEventsManifest() {
     }
 }
 
+async function loadAnnouncements() {
+    try {
+        const response = await fetch('/data/announcements.json');
+        const announcements = await response.json();
+        return announcements;
+    } catch (error) {
+        console.error('Ошибка при загрузке объявлений:', error);
+        return [];
+    }
+}
+
 async function loadEventById(id) {
     try {
         const response = await fetch(`/data/events/${id}.json`);
@@ -38,14 +49,50 @@ function createEventCard(event, horizontal = false) {
 }
 
 async function initHome() {
+    // Последние события
     const grid = document.getElementById('latest-events-grid');
-    if (!grid) return;
+    if (grid) {
+        const manifest = await loadEventsManifest();
+        const latestIds = manifest.slice(0, 3);
+        const events = await Promise.all(latestIds.map(loadEventById));
+        grid.innerHTML = events.filter(e => e !== null).map(e => createEventCard(e, false)).join('');
+    }
 
-    const manifest = await loadEventsManifest();
-    const latestIds = manifest.slice(0, 3);
+    // Объявления
+    const announcementsContainer = document.getElementById('announcements-container');
+    if (announcementsContainer) {
+        const announcements = await loadAnnouncements();
+        const activeAnnouncements = announcements.filter(a => a.active);
 
-    const events = await Promise.all(latestIds.map(loadEventById));
-    grid.innerHTML = events.filter(e => e !== null).map(e => createEventCard(e, false)).join('');
+        if (activeAnnouncements.length > 0) {
+            announcementsContainer.innerHTML = activeAnnouncements.map(a => `
+                <article class="announcement-card has-image">
+                    ${a.image ? `<img src="${a.image}" alt="${a.title}" class="announcement-image">` : ''}
+                    <div class="announcement-content">
+                        <div class="announcement-label">
+                            <i data-lucide="megaphone"></i>
+                            Новости клуба
+                        </div>
+                        <h4>${a.title}</h4>
+                        <p>${a.content}</p>
+                        <a href="/pages/announcement-detail.html?id=${a.id}" class="btn-text">
+                            Читать полностью
+                            <i data-lucide="arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+            `).join('');
+
+            // Re-initialize icons for new elements
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        } else {
+            // Hide the entire section if no active announcements
+            const section = announcementsContainer.closest('.announcements');
+            if (section) section.style.display = 'none';
+        }
+    }
 }
 
 async function initEventsPage() {
@@ -99,11 +146,54 @@ async function initEventDetail() {
     `;
 }
 
+async function initAnnouncementDetail() {
+    const container = document.getElementById('announcement-detail-container');
+    if (!container) return;
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const annId = urlParams.get('id');
+
+    if (!annId) {
+        container.innerHTML = '<h2>Объявление не найдено</h2>';
+        return;
+    }
+
+    const announcements = await loadAnnouncements();
+    const ann = announcements.find(a => a.id === annId);
+
+    if (!ann) {
+        container.innerHTML = '<h2>Объявление не найдено</h2>';
+        return;
+    }
+
+    document.title = `${ann.title} | PerekröstOk club`;
+
+    container.innerHTML = `
+        <header class="event-detail-header">
+            <span class="event-date">Новости клуба</span>
+            <h1>${ann.title}</h1>
+        </header>
+        <article class="event-full">
+            <div class="event-full-image-container">
+                <img src="${ann.image || '/assets/placeholder.jpg'}" alt="${ann.title}" class="event-full-image">
+            </div>
+            <div class="event-full-content">
+                <div class="event-full-info">
+                    <div class="event-full-description">
+                        ${ann.description}
+                    </div>
+                </div>
+            </div>
+        </article>
+    `;
+}
+
 // Запуск инициализации в зависимости от текущей страницы
 document.addEventListener('DOMContentLoaded', () => {
     initHome();
     initEventsPage();
     initEventDetail();
+    initAnnouncementDetail();
 
     // Инициализация иконок Lucide
     if (typeof lucide !== 'undefined') {
