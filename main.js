@@ -127,10 +127,10 @@ async function initEventDetail() {
     document.title = `${event.title} | PerekröstOk club`;
 
     container.innerHTML = `
-        <header class="event-detail-header">
+        <div class="event-detail-header">
             <span class="event-date">${new Date(event.date).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
             <h1>${event.title}</h1>
-        </header>
+        </div>
         <article class="event-full">
             <div class="event-full-image-container">
                 <img src="${event.image}" alt="${event.title}" class="event-full-image">
@@ -169,10 +169,10 @@ async function initAnnouncementDetail() {
     document.title = `${ann.title} | PerekröstOk club`;
 
     container.innerHTML = `
-        <header class="event-detail-header">
+        <div class="event-detail-header">
             <span class="event-date">Новости клуба</span>
             <h1>${ann.title}</h1>
-        </header>
+        </div>
         <article class="event-full">
             <div class="event-full-image-container">
                 <img src="${ann.image || '/assets/placeholder.jpg'}" alt="${ann.title}" class="event-full-image">
