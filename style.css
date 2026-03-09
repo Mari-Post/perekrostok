@@ -167,11 +167,8 @@ nav {
   transition: var(--transition);
 }
 
-.nav-links a:hover {
-  color: var(--primary-color);
-}
-
-.nav-links li a[href="/"] {
+.nav-links a:hover,
+.nav-links a.active {
   color: var(--primary-color);
 }
 
