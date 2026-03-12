@@ -104,6 +104,11 @@ async function initEventsPage() {
     const manifest = await loadEventsManifest();
     const events = await Promise.all(manifest.map(loadEventById));
     grid.innerHTML = events.filter(e => e !== null).map(e => createEventCard(e, true)).join('');
+    
+    // Инициализация иконок после добавления в DOM
+    if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+    }
 }
 
 async function initEventDetail() {
