@@ -692,28 +692,30 @@ footer {
   letter-spacing: -0.02em;
 }
 
-.footer-contact {
+.footer-content {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 3rem;
 }
 
-.email-link {
-  color: white;
-  text-decoration: none;
-  font-weight: 500;
-  opacity: 0.8;
-  transition: var(--transition);
+.social-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
 }
 
-.email-link:hover {
-  opacity: 1;
-  color: var(--primary-color);
+.social-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .social-links {
   display: flex;
-  gap: 1.25rem;
+  gap: 1rem;
 }
 
 .social-links a {
@@ -1090,6 +1092,12 @@ footer {
   /* Cards */
   .event-card.horizontal {
     flex-direction: column;
+    height: auto;
+    gap: 0.5rem; /* Reduced from 2.5rem */
+  }
+
+  .event-card.horizontal .event-details {
+    padding: 0 1rem 1rem; /* Reduced top padding */
   }
 
   .event-card.horizontal .event-image {
