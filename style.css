@@ -951,6 +951,7 @@ footer {
 .event-full-description p {
   text-indent: 1.5rem;
   margin-bottom: 1rem;
+  text-align: justify;
 }
 
 .event-action-card {
