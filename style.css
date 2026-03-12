@@ -351,7 +351,7 @@ nav {
 /* Page Headers */
 .page-header {
   text-align: center;
-  margin-bottom: 6rem;
+  margin-bottom: 4rem; /* Reduced from 6rem */
 }
 
 .page-header h1 {
@@ -368,9 +368,9 @@ nav {
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6rem;
+  gap: 4rem; /* Reduced from 6rem */
   align-items: center;
-  margin-bottom: 10rem;
+  margin-bottom: 6.5rem; /* Reduced from 10rem */
 }
 
 .about-grid.reverse {
@@ -437,8 +437,8 @@ nav {
 }
 
 .cta-banner {
-  margin-top: 6rem;
-  margin-bottom: 8rem;
+  margin-top: 4rem; /* Reduced from 6rem */
+  margin-bottom: 5.5rem; /* Reduced from 8rem */
   padding: 6rem 4rem;
   text-align: center;
   background: rgba(255, 255, 255, 0.4);
