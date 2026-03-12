@@ -1092,11 +1092,11 @@ footer {
 
   .about-text h2 {
     font-size: 2rem;
-    text-align: center; /* Center headings on mobile */
+    text-align: center; /* Titles stay centered */
   }
 
   .about-text p {
-    text-align: center; /* Center about text on mobile too for better look */
+    text-align: justify; /* Text justified as requested */
   }
 
   /* Cards */
@@ -1211,6 +1211,10 @@ footer {
 
   .feature-card {
     padding: 1.5rem;
-    text-align: center; /* Center feature card content on very small screens */
+    text-align: center; /* Heading in card stays centered */
+  }
+
+  .feature-card p {
+    text-align: justify; /* Paragraph in card justified */
   }
 }
