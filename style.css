@@ -1082,8 +1082,8 @@ footer {
   .about-grid,
   .about-grid.reverse {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
-    margin-bottom: 4rem;
+    gap: 2rem; /* Reduced from 2.5rem */
+    margin-bottom: 2.5rem; /* Reduced from 4rem */
   }
 
   .about-image {
@@ -1092,6 +1092,11 @@ footer {
 
   .about-text h2 {
     font-size: 2rem;
+    text-align: center; /* Center headings on mobile */
+  }
+
+  .about-text p {
+    text-align: center; /* Center about text on mobile too for better look */
   }
 
   /* Cards */
@@ -1129,9 +1134,9 @@ footer {
 
   /* Cta Banner */
   .cta-banner {
-    padding: 3rem 1.5rem;
+    padding: 2.5rem 1.5rem; /* Slightly more compact */
     border-radius: 32px;
-    margin: 4rem 0;
+    margin: 2.5rem 0; /* Reduced from 4rem */
   }
 
   .cta-banner h2 {
@@ -1206,5 +1211,6 @@ footer {
 
   .feature-card {
     padding: 1.5rem;
+    text-align: center; /* Center feature card content on very small screens */
   }
 }
