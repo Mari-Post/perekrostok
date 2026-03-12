@@ -895,7 +895,7 @@ footer {
   margin-bottom: 2.5rem;
   text-align: left;
   max-width: 100%;
-  background: var(--bg-color);
+  background: transparent;
   z-index: 100;
   transition: var(--transition);
 }
@@ -1157,14 +1157,12 @@ footer {
 
   .event-detail-header {
     text-align: center;
-    position: sticky;
-    top: 70px;
-    /* Below main header */
+    position: relative; /* Remove sticky if background is gone */
+    top: auto;
     padding: 0.75rem 0;
     margin-bottom: 1rem;
-    backdrop-filter: blur(8px);
-    background: rgba(255, 255, 255, 0.9);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    background: transparent;
+    border-bottom: none;
   }
 
   .event-full-image {
