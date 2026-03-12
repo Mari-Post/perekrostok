@@ -37,7 +37,9 @@ function createEventCard(event, horizontal = false) {
             <img src="${event.image}" alt="${event.title}" class="event-image">
             <div class="event-details">
                 <span class="event-date">${new Date(event.date).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
-                <h3 class="event-title">${event.title}</h3>
+                <h3 class="event-title">
+                    <a href="/pages/event-detail.html?id=${event.id}">${event.title}</a>
+                </h3>
                 <p class="event-brief">${event.brief}</p>
                 <a href="/pages/event-detail.html?id=${event.id}" class="event-link">
                     Подробнее 
