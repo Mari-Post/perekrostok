@@ -1211,10 +1211,10 @@ footer {
 
   .feature-card {
     padding: 1.5rem;
-    text-align: center; /* Heading in card stays centered */
+    text-align: left; /* Align feature card content to the left */
   }
 
   .feature-card p {
-    text-align: justify; /* Paragraph in card justified */
+    text-align: left; /* Keep card text left-aligned as well */
   }
 }
