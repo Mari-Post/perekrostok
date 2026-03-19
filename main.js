@@ -195,12 +195,23 @@ async function initAnnouncementDetail() {
     `;
 }
 
+function initEmailProtection() {
+    const emailEl = document.getElementById('contact-email');
+    if (emailEl) {
+        const u = 'perekrostok.club';
+        const d = 'gmail.com';
+        emailEl.textContent = u + '@' + d;
+        emailEl.href = 'mailto:' + u + '@' + d;
+    }
+}
+
 // Запуск инициализации в зависимости от текущей страницы
 document.addEventListener('DOMContentLoaded', () => {
     initHome();
     initEventsPage();
     initEventDetail();
     initAnnouncementDetail();
+    initEmailProtection();
 
     // Mobile Menu Toggle
     const menuToggle = document.querySelector('.menu-toggle');
