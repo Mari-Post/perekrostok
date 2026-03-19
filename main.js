@@ -212,16 +212,11 @@ document.addEventListener('DOMContentLoaded', () => {
             menuToggle.classList.toggle('toggle-active');
             
             // Update icon
-            const icon = menuToggle.querySelector('i');
-            if (icon) {
-                if (navLinks.classList.contains('nav-active')) {
-                    icon.setAttribute('data-lucide', 'x');
-                } else {
-                    icon.setAttribute('data-lucide', 'menu');
-                }
-                if (typeof lucide !== 'undefined') {
-                    lucide.createIcons();
-                }
+            menuToggle.innerHTML = navLinks.classList.contains('nav-active')
+                ? '<i data-lucide="x"></i>'
+                : '<i data-lucide="menu"></i>';
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
             }
         });
 
@@ -230,12 +225,9 @@ document.addEventListener('DOMContentLoaded', () => {
             link.addEventListener('click', () => {
                 navLinks.classList.remove('nav-active');
                 menuToggle.classList.remove('toggle-active');
-                const icon = menuToggle.querySelector('i');
-                if (icon) {
-                    icon.setAttribute('data-lucide', 'menu');
-                    if (typeof lucide !== 'undefined') {
-                        lucide.createIcons();
-                    }
+                menuToggle.innerHTML = '<i data-lucide="menu"></i>';
+                if (typeof lucide !== 'undefined') {
+                    lucide.createIcons();
                 }
             });
         });
