@@ -59,8 +59,8 @@ body {
   line-height: 1.6;
   min-height: 100vh;
   min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -77,11 +77,9 @@ h6 {
 }
 
 main {
-  flex: 1; /* Force growth to fill viewport */
-  display: flex;
-  flex-direction: column;
   position: relative;
   overflow: hidden;
+  width: 100%;
 }
 
 .container {
@@ -694,7 +692,6 @@ footer {
   padding: 3.4rem 0 2rem;
   margin-top: 0;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
-  flex-shrink: 0;
 }
 
 .footer-brand {
