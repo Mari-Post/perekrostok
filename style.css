@@ -59,11 +59,12 @@ body {
   line-height: 1.6;
   min-height: 100vh;
   min-height: 100dvh;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
+  display: flex;
+  flex-direction: column;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  margin: 0;
 }
 
 h1,
@@ -80,6 +81,7 @@ main {
   position: relative;
   overflow: hidden;
   width: 100%;
+  flex: 1 0 auto;
 }
 
 .container {
@@ -690,8 +692,9 @@ footer {
   background-color: var(--footer-bg);
   color: var(--footer-text);
   padding: 3.4rem 0 2rem;
-  margin-top: 0;
+  margin-top: auto; /* The magic bit for sticky footer */
   border-top: 1px solid rgba(255, 255, 255, 0.05);
+  flex-shrink: 0;
 }
 
 .footer-brand {
