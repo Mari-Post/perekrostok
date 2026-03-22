@@ -77,9 +77,11 @@ h6 {
 }
 
 main {
-  flex: 1 0 auto;
+  flex: 1; /* Force growth to fill viewport */
+  display: flex;
+  flex-direction: column;
   position: relative;
-  overflow: hidden; /* Contains ambient backgrounds and fixed floating footer */
+  overflow: hidden;
 }
 
 .container {
