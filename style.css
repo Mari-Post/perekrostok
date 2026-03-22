@@ -1041,7 +1041,7 @@ footer {
   }
 
   section {
-    padding: 1.5rem 0 3rem;
+    padding: 1rem 0 2rem;
   }
 
   main {
@@ -1049,7 +1049,7 @@ footer {
   }
 
   .page-header {
-    margin-bottom: 2.5rem;
+    margin-bottom: 1.5rem;
   }
 
   .section-header {
@@ -1198,7 +1198,7 @@ footer {
 
   /* Footer */
   footer {
-    padding: 3rem 0;
+    padding: 2rem 0;
   }
 
   .footer-contact {
@@ -1241,7 +1241,8 @@ footer {
 
   /* Contact Page */
   .contact-card {
-    padding: 2.5rem 1rem;
+    padding: 2rem 0.5rem;
+    margin-bottom: 2rem;
   }
 
   .email-highlight {
