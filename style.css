@@ -57,12 +57,13 @@ body {
   color: var(--text-color);
   background-color: var(--bg-color);
   line-height: 1.6;
-  overflow-x: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  min-height: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
 h1,
@@ -77,6 +78,8 @@ h6 {
 
 main {
   flex: 1 0 auto;
+  position: relative;
+  overflow: hidden; /* Contains ambient backgrounds and fixed floating footer */
 }
 
 .container {
@@ -517,29 +520,34 @@ nav {
 
 .contact-card .social-link-item {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: 0.75rem;
+  justify-content: center;
+  gap: 1rem;
   text-decoration: none;
   color: var(--text-color);
   transition: var(--transition);
-  padding: 1.5rem;
+  padding: 1.25rem;
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.5);
   border: 1px solid rgba(0, 0, 0, 0.03);
-  min-width: 140px;
+  flex: 1;
+  min-width: 120px;
 }
 
-.contact-card .social-link-item i {
-  width: 32px;
-  height: 32px;
+.contact-card .social-link-item svg {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
   color: var(--primary-color);
+  stroke: var(--primary-color);
+  fill: none;
   transition: var(--transition);
 }
 
 .contact-card .social-link-item span {
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 1.1rem;
 }
 
 .contact-card .social-link-item:hover {
@@ -672,7 +680,7 @@ nav {
 
 .page-details {
   background: var(--bg-details);
-  padding: 4rem 0;
+  padding: 2rem 0 4rem;
 }
 
 /* Footer */
