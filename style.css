@@ -244,26 +244,28 @@ nav {
 
 .hero-ambient-1 {
   position: absolute;
-  top: -20%;
+  top: -10%;
   left: -10%;
   width: 60%;
-  height: 80%;
+  height: 60%;
   background: radial-gradient(circle, rgba(245, 158, 11, 0.12) 0%, transparent 70%);
   filter: blur(100px);
   animation: bg-float-1 25s infinite alternate ease-in-out;
   pointer-events: none;
+  z-index: -1;
 }
 
 .hero-ambient-2 {
   position: absolute;
-  bottom: -20%;
+  bottom: 0;
   right: -10%;
   width: 70%;
-  height: 90%;
+  height: 70%;
   background: radial-gradient(circle, rgba(139, 92, 246, 0.08) 0%, transparent 70%);
   filter: blur(120px);
   animation: bg-float-2 30s infinite alternate ease-in-out;
   pointer-events: none;
+  z-index: -1;
 }
 
 @keyframes bg-float-1 {
