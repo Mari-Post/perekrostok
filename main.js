@@ -222,12 +222,10 @@ document.addEventListener('DOMContentLoaded', () => {
             navLinks.classList.toggle('nav-active');
             menuToggle.classList.toggle('toggle-active');
             
-            // Update icon
-            menuToggle.innerHTML = navLinks.classList.contains('nav-active')
-                ? '<i data-lucide="x"></i>'
-                : '<i data-lucide="menu"></i>';
-            if (typeof lucide !== 'undefined') {
-                lucide.createIcons();
+            if (navLinks.classList.contains('nav-active')) {
+                menuToggle.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+            } else {
+                menuToggle.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>';
             }
         });
 
@@ -236,10 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
             link.addEventListener('click', () => {
                 navLinks.classList.remove('nav-active');
                 menuToggle.classList.remove('toggle-active');
-                menuToggle.innerHTML = '<i data-lucide="menu"></i>';
-                if (typeof lucide !== 'undefined') {
-                    lucide.createIcons();
-                }
+                menuToggle.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>';
             });
         });
     }

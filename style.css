@@ -731,7 +731,8 @@ footer {
   transition: var(--transition);
 }
 
-.footer-social-link i {
+.footer-social-link i,
+.footer-social-link svg {
   width: 24px;
   height: 24px;
 }
@@ -746,8 +747,9 @@ footer {
     display: none;
   }
   .footer-socials {
-    justify-content: space-evenly;
-    gap: 0;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
   }
 }
 
