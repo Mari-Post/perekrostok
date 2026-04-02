@@ -48,8 +48,10 @@
   box-sizing: border-box;
 }
 
-html {
-  height: 100%;
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -63,7 +65,6 @@ body {
   flex-direction: column;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
   margin: 0;
 }
 
@@ -153,12 +154,27 @@ nav {
   color: var(--text-color);
   text-decoration: none;
   letter-spacing: -0.03em;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.logo span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .logo {
+    font-size: 1.25rem;
+  }
 }
 
 .logo img {
   height: 54px;
   width: auto;
   display: block;
+  flex-shrink: 0;
 }
 
 .nav-links {
@@ -329,7 +345,6 @@ nav {
   line-height: 1.1;
   margin-bottom: 0.75rem;
   color: #020617;
-  white-space: nowrap;
 }
 
 .hero h1 span {
@@ -535,8 +550,8 @@ nav {
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.5);
   border: 1px solid rgba(0, 0, 0, 0.03);
-  flex: 1;
-  min-width: 120px;
+  flex: 1 1 200px; /* Allow shrinking and growing with min basis */
+  max-width: 100%;
 }
 
 .contact-card .social-link-item svg {
